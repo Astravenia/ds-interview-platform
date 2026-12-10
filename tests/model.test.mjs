@@ -1,0 +1,3 @@
+import {questions,filterQuestions,gradeChoice,progress} from '../src/model.mjs';
+import {test} from 'node:test';
+test('question filtering, grading and progress', ()=>{const assert=(v,m)=>{if(!v)throw Error(m)};assert(filterQuestions(questions,"SQL","all").length===2,"SQL filter");assert(filterQuestions(questions,"all","case").length===3,"case filter");assert(gradeChoice(questions[0],1).correct,"correct grade");assert(!gradeChoice(questions[0],0).correct,"incorrect grade");assert(progress(questions,{"sql-1":"correct","py-1":"reviewed","removed":"correct"}).completed===2,"progress");let thrown=false;try{gradeChoice(questions[0],8)}catch{thrown=true}assert(thrown,"invalid choice");});
